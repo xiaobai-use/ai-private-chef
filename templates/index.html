@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 私厨助手</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="AI 私厨助手">
+        <aside class="side-panel">
+          <div>
+            <p class="eyebrow">Multimodal Kitchen</p>
+            <h1>AI 私厨助手</h1>
+          </div>
+
+          <form id="uploadForm" class="upload-form">
+            <label class="drop-zone" for="imageInput">
+              <input id="imageInput" name="image" type="file" accept="image/*" required />
+              <span class="drop-title">上传食材图片</span>
+              <span class="drop-subtitle">支持 jpg、png、webp</span>
+              <img id="preview" class="preview" alt="食材图片预览" hidden />
+            </label>
+
+            <label class="field">
+              <span>口味偏好</span>
+              <textarea
+                id="preference"
+                name="preference"
+                rows="4"
+                placeholder="例如：清淡一点、适合减脂、不要辣、两人份"
+              ></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">
+              <span>开始分析</span>
+            </button>
+          </form>
+
+          <section class="history-panel" aria-label="历史对话">
+            <div class="history-head">
+              <h2>历史对话</h2>
+              <button id="clearHistory" class="ghost-button" type="button">清空</button>
+            </div>
+            <div id="currentConversation" class="current-conversation"></div>
+            <div id="historyList" class="history-list">
+              <p class="empty-history">暂无历史记录</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="chat-panel">
+          <div id="messages" class="messages">
+            <article class="message assistant">
+              <div class="avatar">AI</div>
+              <div class="bubble">
+                上传一张食材图片，我会先识别食材和分量，再给你几道可以直接开做的菜。
+              </div>
+            </article>
+          </div>
+
+          <section id="resultArea" class="result-area" hidden>
+            <div class="section-title">
+              <h2>识别到的食材</h2>
+              <button id="regenerateRecipes" class="ghost-button" type="button">按修改重新推荐</button>
+            </div>
+            <div id="ingredientList" class="ingredient-list"></div>
+
+            <div class="section-title">
+              <h2>推荐菜谱</h2>
+            </div>
+            <div id="recipeGrid" class="recipe-grid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="avatar"></div>
+        <div class="bubble"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

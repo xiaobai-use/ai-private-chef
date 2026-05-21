@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="菜品占位图">
+  <rect width="800" height="600" fill="#f7f9fb"/>
+  <circle cx="400" cy="315" r="205" fill="#ffffff"/>
+  <circle cx="400" cy="315" r="155" fill="#f5d9a8"/>
+  <path d="M290 245c90 40 160 40 220 0 10 90-35 160-110 165-80-3-125-75-110-165z" fill="#f0b35a"/>
+  <circle cx="342" cy="315" r="28" fill="#216e58"/>
+  <circle cx="455" cy="305" r="24" fill="#fff4cf"/>
+  <path d="M250 470h300" stroke="#216e58" stroke-width="20" stroke-linecap="round"/>
+</svg>
